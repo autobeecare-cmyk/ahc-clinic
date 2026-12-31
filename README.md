@@ -21,6 +21,16 @@ Later staff need no SQL: add them in Settings in the app, then create their logi
     npm test           # checks the database rules in a throwaway Postgres
     npm run build      # writes the finished app to /out, for any web host
 
+## Put it online
+
+The address will be `app.ancienthealthcare.in`, on Cloudflare Pages.
+
+1. In Cloudflare, open Workers & Pages and create a Pages project from this GitHub repository. Build command `npm run build`, output folder `out`.
+2. In that project, open Custom domains and add `app.ancienthealthcare.in`.
+3. Then, where the domain's DNS is managed, add a CNAME record named `app` that points to the project's `.pages.dev` address. Do step 2 first, or the address shows an error.
+
+Every push to `main` then updates the live app.
+
 ## Before the first real bill
 
 - Enter the fees and medicines in Fees, then the shelf count in Stock, Opening stock.
